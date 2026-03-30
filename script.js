@@ -1,0 +1,18 @@
+let buttons = document.querySelectorAll(".filters button");
+
+function filterSelection(category) {
+    let items = document.getElementsByClassName("item");
+
+    for (let i = 0; i < items.length; i++) {
+        items[i].style.display = "none";
+
+        if (category === "all" || items[i].classList.contains(category)) {
+            items[i].style.display = "block";
+        }
+    }
+
+    buttons.forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+}
+
+filterSelection("all");
